@@ -1,0 +1,258 @@
+/* Prevent adjustments of font size after orientation changes.  */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  height: 100%;
+}
+
+/*---- apply a natural box layout model to all elements -------*/
+* {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box; /*---- padding is inside, margin is outside -------*/
+}
+
+body {
+  height: 100%;
+  font-family: $defaultFont;
+  font-weight: $normalWeight;
+  color: $fontColor;
+}
+
+#headerWrapper {
+  background-color: rgb(255, 0, 0);
+  color: $secondaryColor;
+  padding: $gutter;
+  text-align: center;
+}
+
+header {
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem $gutter;
+  gap: 8px;
+
+  /* small screens: compact icon + heading */
+  ion-icon {
+    font-size: 1.6rem;
+    color: rgb(255, 255, 255);
+    line-height: 1;
+    display: inline-block;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: $normalWeight;
+    color: rgb(255, 255, 255);
+  }
+}
+
+#navWrapper {
+  /* top matches header background; gradient flows top -> bottom to a logo-ish blue */
+  nav {
+    background-color: rgb(0, 0, 0); /* fallback — matches #headerWrapper */
+    background-image: linear-gradient(
+      to bottom,
+      rgb(255, 0, 0) 0%,
+      #ffffff 100%
+    );
+    color: $secondaryColor;
+    padding: $gutter;
+  }
+}
+
+nav {
+  ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    li {
+      flex: 1;
+    }
+  }
+
+  li.active {
+    text-decoration: underline;
+  }
+  a {
+    display: block;
+    padding: 0.75rem;
+    color: black;
+    text-align: center;
+    text-decoration: none;
+    &:hover {
+      color: white;
+    }
+  }
+}
+
+#myButton::before {
+    content: "\2630";
+}
+#myButton {
+    border: none;
+    background: none;
+    color: rgb(0, 0, 0);
+    font-size: 2rem;
+    padding: 0;
+    width: 44px;
+    height: 44px;
+    font-weight: $lightWeight;
+    cursor: pointer;
+}
+ul.menuLinks {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: none;
+    li a {
+        color: #000000;
+        display: block;
+        padding: .75rem $gutter;
+        text-decoration: none;
+    }
+    li.active a {
+        background-color: rgba(255, 255, 255, 0.67);
+    }
+}
+ul.open.menuLinks {
+    display: block;
+}
+#myButton.open::before {
+    content: "x";
+}
+
+.allcards {
+  padding: 0 $gutter;
+  section {
+    border: 1px solid black;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 1rem 0;
+    h2,
+    p,
+    img {
+      margin: 0;
+      padding: 1rem $gutter;
+    }
+    h2 {
+      background-color: $secondaryColor;
+      font-size: 1.5rem;
+
+      text-align: center;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    img.e2e {
+      padding: 0;
+    }
+    p {
+      font-style: italic;
+    }
+
+    a {
+      display: block;
+      background-color: $primaryColor;
+      padding: 0.75rem;
+      text-align: center;
+      margin: 0 3rem 1rem 3rem;
+      border-radius: 8px;
+      color: white;
+      text-decoration: none;
+    }
+  }
+} // end allcards
+
+// begin footer
+
+#footerWrapper {
+  background-color: $primaryColor;
+}
+footer {
+  padding: 0.5rem $gutter;
+  /* layout the three footer columns: contact, social, location */
+  div {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  // optional section styles
+
+  section.contact {
+    p {
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+      color: $secondaryColor;
+    }
+    ion-icon {
+      color: $secondaryColor;
+      padding-right: 5px;
+    }
+  } // end contact
+
+  section.social {
+    /* stack heading over the icons; align to the right when laid out in the footer */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+
+    h2 {
+      margin: 0 0 0.5rem 0;
+      align-self: center;
+      text-align: center;
+      color: $secondaryColor;
+    }
+
+    /* remove default list styling and lay icons out horizontally */
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      align-self: flex-end;
+    }
+
+    ul li {
+      margin: 0;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0.25rem;
+      padding: 0.5rem;
+      color: rgb(255, 255, 255);
+      text-decoration: none;
+      &:hover {
+        color: $fontColor;
+      }
+    }
+  } // end social
+
+  section.location {
+    font-size: 1rem;
+    color: $secondaryColor;
+  } // end location
+
+  p.legal {
+    margin: 0;
+    font-weight: $lightWeight;
+    text-align: center;
+    color: rgb(0, 0, 0);
+  }
+}
