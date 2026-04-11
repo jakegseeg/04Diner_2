@@ -198,6 +198,13 @@ footer {
       color: $secondaryColor;
       padding-right: 5px;
     }
+    a {
+      color: $secondaryColor;
+      text-decoration: none;
+      &:hover {
+        opacity: 0.85;
+      }
+    }
   } // end contact
 
   section.social {
